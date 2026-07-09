@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karachi Bikes — Pakistan's premier superbike showroom. Explore our hyper fleet of track-certified superbikes, luxury cruisers, and racing machines on Shahrah-e-Faisal, Karachi.">
+  <meta name="keywords" content="Karachi Bikes, Superbikes Pakistan, Motorcycle Showroom Karachi, Track Racing, Luxury Cruisers">
+  <meta name="author" content="Karachi Bikes">
+  <title>KARACHI BIKES — Throttle the Thunder | Premium Superbike Showroom</title>
+
+  <style>
+    /* ============================================================
+       KARACHI BIKES — ULTRA LUXURY DESIGN ENGINE
+       All styles compiled inline. Zero external dependencies.
+       ============================================================ */
+
+    /* === RESET & BASE === */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #060d1a;
+      color: #e2e8f0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* === DOT-GRID OVERLAY (24px spacing) === */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* === CSS VARIABLES === */
+    :root {
+      --primary: #f97316;
+      --secondary: #2d7dd2;
+      --bg-void: #060d1a;
+      --glass-bg: rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.1);
+      --physics: cubic-bezier(0.4, 0, 0.2, 1);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+    }
+
+    /* === MANDATORY KEYFRAMES === */
+
+    /* Float — upar neeche */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Fade In from Bottom */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Spin */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Shimmer */
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Pulse Glow */
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 5px #f97316; transform: scale(1); }
+      50%      { box-shadow: 0 0 25px #f97316; transform: scale(1.02); }
+    }
+
+    /* Bounce In */
+    @keyframes bounceIn {
+      0%   { transform: scale(0.3); opacity: 0; }
+      50%  { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Morphing Blob — 12s infinite border-radius cycle */
+    @keyframes morphBlob {
+      0%   { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+      25%  { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+      50%  { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+      75%  { border-radius: 55% 45% 30% 70% / 65% 35% 55% 45%; }
+      100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+    }
+
+    /* Ambient Gradient Shift for hero */
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Particle float upward */
+    @keyframes particleFloat {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Typewriter cursor blink */
+    @keyframes typewriterCursor {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0; }
+    }
+
+    /* Nav logo neon glow pulse */
+    @keyframes navGlow {
+      0%, 100% { text-shadow: 0 0 5px rgba(249,115,22,0.3), 0 0 10px rgba(249,115,22,0.1); }
+      50%      { text-shadow: 0 0 15px rgba(249,115,22,0.8), 0 0 30px rgba(249,115,22,0.4), 0 0 60px rgba(249,115,22,0.2); }
+    }
+
+    /* Preloader slide out */
+    @keyframes preloaderSlide {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Preloader spinner */
+    @keyframes preloaderSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Preloader text fade */
+    @keyframes preloaderFade {
+      0%, 100% { opacity: 0.4; }
+      50%      { opacity: 1; }
+    }
+
+    /* Navbar deploy slide down */
+    @keyframes navDeploy {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Scroll indicator bounce */
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(12px); }
+    }
+
+    /* Shimmer sweep for buttons */
+    @keyframes shimmerSweep {
+      0%   { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    /* Badge floating */
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    /* Success toast slide in */
+    @keyframes toastIn {
+      from { transform: translateX(120%); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes toastOut {
+      from { transform: translateX(0); opacity: 1; }
+      to   { transform: translateX(120%); opacity: 0; }
+    }
+
+    /* Skeleton shimmer */
+    @keyframes skeletonShimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* === PRELOADER (Animation #1) === */
+    #preloader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #020617;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: transform 0.8s ease-in-out;
+    }
+
+    #preloader.slide-out {
+      transform: translateX(100%);
+    }
+
+    .preloader-spinner {
+      width: 50px; height: 50px;
+      border: 3px solid rgba(249,115,22,0.2);
+      border-top-color: #f97316;
+      border-radius: 50%;
+      animation: preloaderSpin 1s linear infinite;
+      margin-bottom: 24px;
+    }
+
+    .preloader-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #f97316;
+      animation: preloaderFade 1.5s ease-in-out infinite;
+      text-transform: uppercase;
+    }
+
+    /* === FLOATING PARTICLES (Animation #2) === */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(249,115,22,0.15);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    /* === NAVIGATION (Animation #6, #21, #22) === */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      transition: all 0.4s var(--physics);
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+
+    .navbar.deployed {
+      animation: navDeploy 0.6s var(--physics) forwards;
+    }
+
+    .navbar.scrolled {
+      padding: 12px 40px;
+      background: rgba(6,13,26,0.85);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: navGlow 3s ease-in-out infinite;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s var(--physics);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Animation #15 — Sliding nav underlines */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 0; height: 2px;
+      background: var(--primary);
+      transition: all 0.3s var(--physics);
+      transform: translateX(-50%);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px; height: 2px;
+      background: var(--text-primary);
+      transition: all 0.3s var(--physics);
+      border-radius: 2px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(10px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-10px);
+    }
+
+    /* Mobile Menu Drawer (Animation #23) */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; right: -100%;
+      width: 280px; height: 100vh;
+      background: rgba(6,13,26,0.95);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      padding: 100px 40px 40px;
+      transition: right 0.4s var(--physics);
+      border-left: 1px solid var(--glass-border);
+    }
+
+    .mobile-menu.open {
+      right: 0;
+    }
+
+    .mobile-menu a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 1.2rem;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--glass-border);
+      transition: color 0.3s var(--physics);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--primary);
+    }
+
+    /* === HERO SECTION (Animations #3,4,5,18,19) === */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    /* Animation #18 — Ambient gradient drift */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, 
+        rgba(249,115,22,0.08) 0%, 
+        rgba(6,13,26,0) 25%, 
+        rgba(45,125,210,0.06) 50%, 
+        rgba(6,13,26,0) 75%, 
+        rgba(249,115,22,0.08) 100%
+      );
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      z-index: -2;
+    }
+
+    /* Animation #19 — Morphing blob */
+    .hero-blob {
+      position: absolute;
+      width: 500px; height: 500px;
+      background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(45,125,210,0.08));
+      animation: morphBlob 12s ease-in-out infinite;
+      z-index: -1;
+      filter: blur(60px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 900px;
+    }
+
+    /* Animation #3 — Typewriter */
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      min-height: 1.2em;
+    }
+
+    .hero-title .typed-text {
+      color: var(--primary);
+    }
+
+    .hero-title .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--primary);
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: typewriterCursor 0.7s step-end infinite;
+    }
+
+    /* Animation #4 — Subtitle slide up */
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s var(--physics);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animation #5 — CTA stagger pop-in */
+    .hero-ctas {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-ctas .btn,
+    .hero-ctas .btn-outline {
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.5s var(--physics);
+    }
+
+    .hero-ctas .btn.pop-in,
+    .hero-ctas .btn-outline.pop-in {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Scroll indicator (bouncing arrow) */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: scrollBounce 2s ease-in-out infinite;
+      opacity: 0.5;
+      cursor: pointer;
+    }
+
+    .scroll-indicator svg {
+      width: 30px; height: 30px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: linear-gradient(90deg, #f97316, #ec4899, #f97316);
+      background-size: 200% 100%;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s var(--physics);
+    }
+
+    .btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(249,115,22,0.3);
+    }
+
+    /* Animation #14 — Shimmer sweep on buttons */
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s var(--physics);
+    }
+
+    .btn:hover::before {
+      left: 200%;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 14px 36px;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.4s var(--physics);
+    }
+
+    .btn-outline:hover {
+      background: rgba(249,115,22,0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(249,115,22,0.15);
+    }
+
+    /* === SECTIONS COMMON === */
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 100px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border: 1px solid rgba(45,125,210,0.3);
+      border-radius: 4px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 50px;
+    }
+
+    .text-center { text-align: center; }
+
+    /* Animation #7 — Global scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s var(--physics);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide from left */
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: all 0.8s var(--physics);
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Slide from right */
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: all 0.8s var(--physics);
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* === FLEET SECTION (Animations #8, #13) === */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s var(--physics);
+      position: relative;
+    }
+
+    /* Animation #13 — Card hover levitation */
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(249,115,22,0.2);
+    }
+
+    /* Animation #8 — Staggered fleet reveal */
+    .card.fleet-card {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s var(--physics);
+    }
+
+    .card.fleet-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* CSS gradient art for motorcycle cards */
+    .card-image.superbike {
+      background: linear-gradient(135deg, #1a0a00 0%, #2d1a0a 30%, #f97316 60%, #ff6b00 80%, #1a0a00 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    .card-image.cruiser {
+      background: linear-gradient(135deg, #0a1628 0%, #1a2d4d 30%, #2d7dd2 60%, #1e5fa8 80%, #0a1628 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 10s ease infinite;
+    }
+
+    .card-image.track {
+      background: linear-gradient(135deg, #1a0000 0%, #3d0a0a 30%, #f97316 50%, #dc2626 80%, #1a0000 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 7s ease infinite;
+    }
+
+    /* Inline SVG motorcycle silhouette overlay */
+    .card-image svg {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: auto;
+      opacity: 0.3;
+      fill: rgba(255,255,255,0.1);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      padding: 4px 14px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .card-badge.orange {
+      background: rgba(249,115,22,0.9);
+      color: #fff;
+    }
+
+    .card-badge.blue {
+      background: rgba(45,125,210,0.9);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .card-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .card-specs {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card-spec {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.06);
+      flex: 1;
+      min-width: 70px;
+    }
+
+    .card-spec-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-spec-label {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: all 0.3s var(--physics);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(249,115,22,0.15), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.5s var(--physics);
+    }
+
+    .card-btn:hover {
+      background: rgba(249,115,22,0.1);
+      box-shadow: 0 0 20px rgba(249,115,22,0.15);
+    }
+
+    .card-btn:hover::before {
+      left: 200%;
+    }
+
+    /* Skeleton loading shimmer */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.5s infinite;
+      border-radius: 8px;
+    }
+
+    .skeleton-img { height: 220px; }
+    .skeleton-title { height: 24px; width: 60%; margin-bottom: 12px; }
+    .skeleton-price { height: 20px; width: 40%; margin-bottom: 16px; }
+    .skeleton-specs { height: 60px; margin-bottom: 16px; }
+    .skeleton-btn { height: 44px; }
+
+    /* === STATS SECTION (Animation #10) === */
+    .stats-section {
+      padding: 60px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stats-bar {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      padding: 50px 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* === WHY US SECTION (Animations #9, #11, #16) === */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      padding: 30px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      transition: all 0.4s var(--physics);
+    }
+
+    .feature-card:hover {
+      border-color: rgba(249,115,22,0.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Animation #16 — Icon rotation on hover */
+    .feature-icon {
+      flex-shrink: 0;
+      width: 60px; height: 60px;
+      background: rgba(249,115,22,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 4s ease-in-out infinite;
+      transition: all 0.4s var(--physics);
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: rotate(360deg);
+      background: rgba(249,115,22,0.2);
+    }
+
+    .feature-icon svg {
+      width: 28px; height: 28px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .icon {
+      transition: transform 0.4s ease;
+    }
+
+    .icon:hover {
+      transform: rotate(360deg);
+    }
+
+    .feature-info {
+      flex: 1;
+    }
+
+    .feature-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    /* Animation #11 — Performance bars */
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 3px;
+      width: 0%;
+      transition: width 1.2s var(--physics);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .progress-label span {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .progress-label .percent {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* === TESTIMONIALS (Animation #12) === */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .testimonial-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      padding: 30px;
+      transition: all 0.5s var(--physics);
+      transform: scale(0.8);
+      opacity: 0;
+    }
+
+    .testimonial-card.visible {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(249,115,22,0.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .testimonial-stars {
+      margin-bottom: 16px;
+      color: var(--primary);
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+    }
+
+    .testimonial-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .author-name {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .author-location {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* === CTA SECTION === */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(6,13,26,0.9), rgba(45,125,210,0.06));
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(249,115,22,0.05) 0%, transparent 50%, rgba(45,125,210,0.05) 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 10s ease infinite;
+    }
+
+    .cta-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .cta-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Animation #20 — Floating badge */
+    .cta-badge {
+      position: absolute;
+      top: 20px; right: 40px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(15px);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: badgeFloat 3s ease-in-out infinite, glow 4s ease-in-out infinite;
+    }
+
+    /* === CONTACT SECTION === */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: 50px;
+    }
+
+    .contact-info-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .contact-info-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(249,115,22,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 20px; height: 20px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .contact-info-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .contact-info-value {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s var(--physics);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(249,115,22,0.15);
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+    }
+
+    /* === SUCCESS TOAST (Animation #25) === */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(16,185,129,0.95);
+      color: #fff;
+      padding: 16px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.4s var(--physics) forwards;
+      box-shadow: 0 10px 30px rgba(16,185,129,0.3);
+    }
+
+    .toast.hide {
+      animation: toastOut 0.4s var(--physics) forwards;
+    }
+
+    .toast svg {
+      width: 20px; height: 20px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* === MODAL (Animation #24) === */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--physics);
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: rgba(10,20,35,0.95);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.3);
+      opacity: 0;
+      transition: all 0.5s var(--physics);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.3s;
+      z-index: 2;
+    }
+
+    .modal-close:hover {
+      color: var(--primary);
+    }
+
+    .modal-header {
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .modal-bike-name {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .modal-bike-type {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .modal-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .modal-specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .modal-spec {
+      padding: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+    }
+
+    .modal-spec-label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .modal-spec-value {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    /* === FOOTER === */
+    .footer {
+      background: rgba(3,7,14,0.9);
+      padding: 60px 20px 30px;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .footer-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .footer-heading {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s var(--physics);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Animation #17 — Social icon expansion */
+    .social-icons {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .social-icon {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s var(--physics);
+      cursor: pointer;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.2);
+      border-color: var(--primary);
+      background: rgba(249,115,22,0.1);
+    }
+
+    .social-icon svg {
+      width: 18px; height: 18px;
+      fill: var(--text-secondary);
+      transition: fill 0.3s var(--physics);
+    }
+
+    .social-icon:hover svg {
+      fill: var(--primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid var(--glass-border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-copyright {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* === BACK TO TOP (Animation #27) === */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px; left: 30px;
+      width: 48px; height: 48px;
+      background: var(--primary);
+      border: none;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 900;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s var(--physics);
+      box-shadow: 0 4px 20px rgba(249,115,22,0.3);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(249,115,22,0.5);
+    }
+
+    .back-to-top svg {
+      width: 22px; height: 22px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: flex;
+      }
+
+      .fleet-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 30px 20px;
+      }
+
+      .feature-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .social-icons {
+        justify-content: center;
+      }
+
+      .cta-badge {
+        position: static;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-specs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: clamp(1.8rem, 8vw, 3rem);
+      }
+
+      .hero-blob {
+        width: 300px; height: 300px;
+      }
+
+      .navbar.scrolled {
+        padding: 10px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 16px;
+      }
+
+      .hero {
+        padding: 100px 16px 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PRELOADER — Animation #1: Left-to-Right Slide Curtain
+       Full screen dark mask with orange spinner and pulsing brand
+       ============================================================ -->
+  <div id="preloader">
+    <div class="preloader-spinner"></div>
+    <div class="preloader-text">KARACHI BIKES</div>
+  </div>
+
+  <!-- ============================================================
+       FLOATING PARTICLES — Animation #2
+       25 hardware-accelerated CSS dots generated by JavaScript
+       ============================================================ -->
+  <div id="particles-container"></div>
+
+  <!-- ============================================================
+       NAVIGATION — Animation #6 (deploy), #21 (neon glow), #22 (sticky)
+       Brand logo left, 4 links right, hamburger toggle for mobile
+       ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo" id="nav-logo">KARACHI BIKES</a>
+    <ul class="nav-links">
+      <li><a href="#fleet">Fleet</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!-- Custom hamburger toggle for mobile (Animation #23) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Drawer (Animation #23) -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#fleet">Fleet</a>
+    <a href="#stats">Stats</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION — Animations #3,4,5,18,19
+       Full height immersive zone with typewriter, blob, CTAs
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <!-- Morphing gradient blob (Animation #19) -->
+    <div class="hero-blob"></div>
+
+    <div class="hero-content">
+      <!-- Typewriter headline (Animation #3) -->
+      <h1 class="hero-title" id="hero-title">
+        <span class="typed-text" id="typed-text"></span><span class="cursor" id="cursor"></span>
+      </h1>
+
+      <!-- Subtitle (Animation #4) -->
+      <p class="hero-subtitle" id="hero-subtitle">Experience Pure Velocity.</p>
+
+      <!-- CTA Buttons (Animation #5) -->
+      <div class="hero-ctas">
+        <a href="#fleet" class="btn" id="cta-explore">Explore Fleet</a>
+        <a href="#contact" class="btn-outline" id="cta-book">Book Test Ride</a>
+      </div>
+    </div>
+
+    <!-- Bouncing scroll indicator arrow -->
+    <div class="scroll-indicator" id="scroll-indicator">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HYPER FLEET — Animation #8 (staggered reveal), #13 (hover)
+       3 Premium bike cards with CSS gradient art backgrounds
+       ============================================================ -->
+  <section id="fleet">
+    <div class="container text-center">
+      <div class="reveal">
+        <span class="section-label">Hyper Fleet</span>
+        <h2 class="section-title">Our <span>Premium</span> Collection</h2>
+        <p class="section-subtitle">Hand-picked superbikes for the elite. Track-certified, dyno-tested, and race-ready.</p>
+      </div>
+
+      <div class="fleet-grid">
+        <!-- Card 1: Phantom X1000 -->
+        <div class="card fleet-card" data-bike="0">
+          <div class="card-image superbike">
+            <span class="card-badge orange">SUPERBIKE</span>
+            <!-- Inline SVG motorcycle silhouette -->
+            <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+              <path d="M30 70 Q35 40 60 35 Q75 30 85 35 L95 30 Q105 25 115 30 L125 35 Q140 30 155 35 Q175 40 170 70" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <circle cx="45" cy="72" r="18" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <circle cx="155" cy="72" r="18" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <path d="M85 35 L90 20 L110 18 L115 30" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+              <line x1="100" y1="35" x2="100" y2="55" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name">Phantom X1000</h3>
+            <p class="card-price">PKR 8,500,000</p>
+            <div class="card-specs">
+              <div class="card-spec">
+                <span class="card-spec-value">998cc</span>
+                <span class="card-spec-label">Engine</span>
+              </div>
+              <div class="card-spec">
+                <span class="card-spec-value">210 HP</span>
+                <span class="card-spec-label">Power</span>
+              </div>
+              <div class="card-spec">
+                <span class="card-spec-value">299 km/h</span>
+                <span class="card-spec-label">Top Speed</span>
+              </div>
+            </div>
+            <button class="card-btn" onclick="openModal(0)">View Specs</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Shadow Cruiser V8 -->
+        <div class="card fleet-card" data-bike="1">
+          <div class="card-image cruiser">
+            <span class="card-badge blue">CRUISER</span>
+            <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+              <path d="M25 72 Q30 50 50 45 Q65 40 80 42 L100 38 Q110 36 120 38 L140 42 Q160 40 175 50 Q180 55 175 72" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <circle cx="40" cy="74" r="20" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <circle cx="160" cy="74" r="16" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <path d="M80 42 L75 28 L95 25 L100 38" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+              <path d="M50 45 Q60 55 80 52" stroke="rgba(255,255,255,0.1)" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name">Shadow Cruiser V8</h3>
+            <p class="card-price">PKR 6,200,000</p>
+            <div class="card-specs">
+              <div class="card-spec">
+                <span class="card-spec-value">1800cc</span>
+                <span class="card-spec-label">Engine</span>
+              </div>
+              <div class="card-spec">
+                <span class="card-spec-value">95 HP</span>
+                <span class="card-spec-label">Power</span>
+              </div>
+              <div class="card-spec">
+                <span class="card-spec-value">180 km/h</span>
+                <span class="card-spec-label">Top Speed</span>
+              </div>
+            </div>
+            <button class="card-btn" onclick="openModal(1)">View Specs</button>
+          </div>
+        </div>
+
+        <!-- Card 3: Viper Track R -->
+        <div class="card fleet-card" data-bike="2">
+          <div class="card-image track">
+            <span class="card-badge orange">TRACK</span>
+            <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+              <path d="M28 68 Q33 38 58 32 Q72 28 82 32 L95 26 Q108 22 118 28 L128 32 Q142 28 158 32 Q178 38 172 68" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <circle cx="42" cy="72" r="17" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <circle cx="158" cy="72" r="17" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <path d="M82 32 L78 14 L108 12 L118 28" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+              <path d="M95 32 L100 50 L110 48" stroke="rgba(255,255,255,0.1)" stroke-width="1" fill="none"/>
+              <line x1="88" y1="32" x2="130" y2="32" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name">Viper Track R</h3>
+            <p class="card-price">PKR 12,800,000</p>
+            <div class="card-specs">
+              <div class="card-spec">
+                <span class="card-spec-value">1103cc</span>
+                <span class="card-spec-label">Engine</span>
+              </div>
+              <div class="card-spec">
+                <span class="card-spec-value">231 HP</span>
+                <span class="card-spec-label">Power</span>
+              </div>
+              <div class="card-spec">
+                <span class="card-spec-value">310 km/h</span>
+                <span class="card-spec-label">Top Speed</span>
+              </div>
+            </div>
+            <button class="card-btn" onclick="openModal(2)">View Specs</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STEALTH STATS — Animation #10 (count-up)
+       High contrast metric tracking bar
+       ============================================================ -->
+  <section class="stats-section" id="stats">
+    <div class="stats-bar reveal">
+      <div class="stat-item">
+        <div class="stat-number" data-target="1200">0</div>
+        <div class="stat-label">Superbikes Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="85">0</div>
+        <div class="stat-label">Track Records</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="45">0</div>
+        <div class="stat-label">Certified Mechanics</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="99" data-suffix="%">0</div>
+        <div class="stat-label">Satisfaction Rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY RACING US — Animations #9 (alternating slide), #11 (bars), #16 (icon rotate)
+       3 feature nodes with float/spin icons and performance bars
+       ============================================================ -->
+  <section id="why-us">
+    <div class="container text-center">
+      <div class="reveal">
+        <span class="section-label">Why Racing Us</span>
+        <h2 class="section-title">The <span>Karachi Bikes</span> Advantage</h2>
+        <p class="section-subtitle">Three pillars of excellence that set us apart from every showroom in Pakistan.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 — slides from left -->
+        <div class="feature-card reveal-left">
+          <div class="feature-icon icon">
+            <!-- Trophy SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h3 class="feature-title">Track-Certified Excellence</h3>
+            <p class="feature-desc">Every machine undergoes 47-point inspection by certified track engineers. We don't sell bikes — we certify beasts.</p>
+            <div class="progress-label">
+              <span>Certification Rate</span>
+              <span class="percent">85%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-width="85"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 2 — slides from right -->
+        <div class="feature-card reveal-right">
+          <div class="feature-icon icon">
+            <!-- Gear SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h3 class="feature-title">Zero-Compromise Parts</h3>
+            <p class="feature-desc">Genuine OEM components with lifetime authenticity guarantee. Every bolt, every gasket — 100% verified and documented.</p>
+            <div class="progress-label">
+              <span>Parts Authenticity</span>
+              <span class="percent">92%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-width="92"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 3 — slides from left -->
+        <div class="feature-card reveal-left">
+          <div class="feature-icon icon">
+            <!-- Users SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h3 class="feature-title">Elite Rider Network</h3>
+            <p class="feature-desc">Join 1,200+ verified riders in Pakistan's premier superbike community. Track days, exclusive events, and brotherhood.</p>
+            <div class="progress-label">
+              <span>Community Growth</span>
+              <span class="percent">97%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" data-width="97"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RIDER LOGS (TESTIMONIALS) — Animation #12 (scale induction)
+       Client reviews from DHA, Clifton, PECHS Karachi
+       ============================================================ -->
+  <section id="testimonials">
+    <div class="container text-center">
+      <div class="reveal">
+        <span class="section-label">Rider Logs</span>
+        <h2 class="section-title">What Our <span>Riders</span> Say</h2>
+        <p class="section-subtitle">Real testimonials from the streets and tracks of Karachi.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Karachi Bikes transformed my riding experience. The Phantom X1000 is a beast on the track. Their team understands what a true rider needs."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AK</div>
+            <div>
+              <div class="author-name">Ahmed Khan</div>
+              <div class="author-location">DHA Phase 6, Karachi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Professional service and genuine parts. The only showroom I trust in Karachi. They don't just sell bikes — they build relationships."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SM</div>
+            <div>
+              <div class="author-name">Sara Malik</div>
+              <div class="author-location">Clifton Block 5, Karachi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★☆</div>
+          <p class="testimonial-text">"Outstanding collection and knowledgeable staff. Got my dream cruiser here. The Shadow V8 rides like an absolute dream on Sea View."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">FR</div>
+            <div>
+              <div class="author-name">Faisal Raza</div>
+              <div class="author-location">PECHS, Karachi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACTION PROMPT (CTA) — Shimmer button, floating badge
+       Full-width call to action section
+       ============================================================ -->
+  <section class="cta-section">
+    <div class="container text-center reveal" style="position:relative;">
+      <div class="cta-badge">★ Hyper-Certified</div>
+      <h2 class="cta-title">Ready to Unleash the Beast?</h2>
+      <p class="cta-subtitle">Book a private viewing or schedule a dyno diagnostic session today. Our track engineers are standing by.</p>
+      <a href="#contact" class="btn">Schedule Private Viewing</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT FRAME — Animation #25 (form intercept + toast)
+       Split layout: info + form with orange glow borders
+       ============================================================ -->
+  <section id="contact">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="section-label">Contact Frame</span>
+        <h2 class="section-title">Connect with <span>Karachi Bikes</span></h2>
+        <p class="section-subtitle">Visit our showroom or drop us a line. We respond within 60 minutes.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Left: Contact Info -->
+        <div class="contact-info-card reveal-left">
+          <div class="contact-info-item">
+            <div class="contact-icon">
+              <!-- Map Pin SVG -->
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Showroom</div>
+              <div class="contact-info-value">Plot 47-B, Shahrah-e-Faisal,<br>PECHS Block 6, Karachi 75400</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">
+              <!-- Phone SVG -->
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">+92 321 XXXXXXX</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">
+              <!-- Email SVG -->
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">info@karachibikes.pk</div>
+            </div>
+          </div>
+
+          <!-- Operating hours -->
+          <div class="contact-info-item" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--glass-border);">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact-info-label">Operating Hours</div>
+              <div class="contact-info-value">Mon — Sat: 10 AM — 9 PM<br>Sun: 12 PM — 6 PM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="contact-form reveal-right">
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell us about your dream ride..." required></textarea>
+            </div>
+            <button type="submit" class="btn submit-btn" id="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER — Social icons with expansion hover, copyright
+       Semantic 3-column grid layout
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">KARACHI BIKES</div>
+        <p class="footer-desc">Pakistan's premier superbike showroom. Track-certified machines, genuine parts, and an elite community of riders. Based in the heart of Karachi since 2018.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#fleet">Hyper Fleet</a></li>
+          <li><a href="#stats">Performance Stats</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#testimonials">Rider Logs</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Connect</div>
+        <!-- Animation #17 — Social icon expansion -->
+        <div class="social-icons">
+          <!-- Facebook SVG -->
+          <div class="social-icon" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </div>
+          <!-- Instagram SVG -->
+          <div class="social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </div>
+          <!-- Twitter/X SVG -->
+          <div class="social-icon" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; 2026 Karachi Bikes. All rights reserved. Engineered with precision in Karachi, Pakistan.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL OVERLAY — Animation #24
+       Full-screen blurred contextual modal for bike specs
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content" id="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div class="modal-header">
+        <div class="modal-bike-type" id="modal-type"></div>
+        <div class="modal-bike-name" id="modal-name"></div>
+      </div>
+      <div class="modal-price" id="modal-price"></div>
+      <div class="modal-specs-grid" id="modal-specs"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BACK TO TOP — Animation #27
+       Appears after 300px scroll, lower-left quadrant
+       ============================================================ -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- ============================================================
+       JAVASCRIPT — All behavior, animation sequencing, and DOM controls
+       Uncompressed, with inline educational comments
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       KARACHI BIKES — RENDERING ENGINE
+       All interactive behaviors and animation sequences.
+       Zero external dependencies. Vanilla JS only.
+       ============================================================ */
+
+    // === BIKE DATA (Animation #24 — Modal data source) ===
+    const bikeData = [
+      {
+        name: 'Phantom X1000',
+        type: 'Superbike',
+        price: 'PKR 8,500,000',
+        engine: '998cc Inline-4',
+        power: '210 HP @ 13,500 RPM',
+        torque: '113 Nm @ 11,000 RPM',
+        topSpeed: '299 km/h',
+        weight: '201 kg',
+        fuel: '17L',
+        transmission: '6-Speed Quick-Shift'
+      },
+      {
+        name: 'Shadow Cruiser V8',
+        type: 'Cruiser',
+        price: 'PKR 6,200,000',
+        engine: '1800cc V-Twin',
+        power: '95 HP @ 5,500 RPM',
+        torque: '158 Nm @ 3,000 RPM',
+        topSpeed: '180 km/h',
+        weight: '304 kg',
+        fuel: '21L',
+        transmission: '6-Speed Belt Drive'
+      },
+      {
+        name: 'Viper Track R',
+        type: 'Track Racer',
+        price: 'PKR 12,800,000',
+        engine: '1103cc Inline-4',
+        power: '231 HP @ 14,500 RPM',
+        torque: '125 Nm @ 11,500 RPM',
+        topSpeed: '310 km/h',
+        weight: '192 kg',
+        fuel: '16L',
+        transmission: '6-Speed Racing Quick-Shift'
+      }
+    ];
+
+    // =============================================
+    // STAGE 1: ASYNCHRONOUS INITIALIZATION
+    // =============================================
+
+    // --- Animation #2: Floating Particles ---
+    // Inject 25 hardware-accelerated CSS dots with random properties
+    (function createParticles() {
+      const container = document.getElementById('particles-container');
+      for (let i = 0; i < 25; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        // Random size between 2px and 6px
+        const size = Math.random() * 4 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        // Random horizontal position
+        particle.style.left = Math.random() * 100 + 'vw';
+        // Random initial vertical position
+        particle.style.top = Math.random() * 100 + 'vh';
+        // Random animation duration for variety (15s-40s for slow drift)
+        const duration = Math.random() * 25 + 15;
+        particle.style.animation = `particleFloat ${duration}s linear infinite`;
+        // Random animation delay so they don't all start together
+        particle.style.animationDelay = Math.random() * duration + 's';
+        // Random opacity for depth
+        particle.style.opacity = Math.random() * 0.4 + 0.1;
+        container.appendChild(particle);
+      }
+    })();
+
+    // --- Animation #1: Preloader Slide-Out ---
+    // After precisely 2.5s, slide the preloader from left to right
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        const preloader = document.getElementById('preloader');
+        preloader.classList.add('slide-out');
+
+        // After the slide animation completes (0.8s), remove preloader from DOM
+        // and trigger subsequent initialization animations
+        setTimeout(function() {
+          preloader.style.display = 'none';
+          initAfterPreloader();
+        }, 800);
+      }, 2500);
+    });
+
+    // --- Post-preloader initialization sequence ---
+    function initAfterPreloader() {
+      // Animation #6: Deploy Navbar (slide down from top)
+      const navbar = document.getElementById('navbar');
+      navbar.style.opacity = '1';
+      navbar.classList.add('deployed');
+
+      // Animation #3: Typewriter Effect
+      // Start typing after navbar deploys (slight delay)
+      setTimeout(startTypewriter, 300);
+    }
+
+    // --- Animation #3: Typewriter Effect ---
+    // Type "Throttle the Thunder" character by character
+    function startTypewriter() {
+      const text = 'Throttle the Thunder';
+      const typedEl = document.getElementById('typed-text');
+      let index = 0;
+      const speed = 80; // ms per character
+
+      function typeChar() {
+        if (index < text.length) {
+          typedEl.textContent += text.charAt(index);
+          index++;
+          setTimeout(typeChar, speed);
+        } else {
+          // Typewriter complete — trigger subtitle animation
+          onTypewriterComplete();
+        }
+      }
+
+      typeChar();
+    }
+
+    // --- Animation #4: Subtitle Slide Up ---
+    function onTypewriterComplete() {
+      const subtitle = document.getElementById('hero-subtitle');
+      subtitle.classList.add('visible');
+
+      // Animation #5: Delayed CTA Stagger (400ms after subtitle)
+      setTimeout(function() {
+        document.getElementById('cta-explore').classList.add('pop-in');
+        // Second button staggers 150ms after first
+        setTimeout(function() {
+          document.getElementById('cta-book').classList.add('pop-in');
+        }, 150);
+      }, 400);
+    }
+
+    // =============================================
+    // STAGE 2: SCROLL-DRIVEN INTERACTION LAYERS
+    // =============================================
+
+    // --- Animation #7: Global Section Reveal (IntersectionObserver) ---
+    // All .reveal elements fade in + lift 40px at 15% viewport intersection
+    const revealObserver = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    // Observe all reveal elements
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(function(el) {
+      revealObserver.observe(el);
+    });
+
+    // --- Animation #8: Hyper Fleet Staggered Reveal ---
+    // Fleet cards cascade with 150ms stagger between each
+    const fleetObserver = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            // Get all fleet cards and stagger them
+            const cards = document.querySelectorAll('.fleet-card');
+            cards.forEach(function(card, index) {
+              setTimeout(function() {
+                card.classList.add('visible');
+              }, index * 150); // 150ms stagger
+            });
+            // Once triggered, stop observing the fleet grid
+            fleetObserver.disconnect();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    // Observe the fleet grid container
+    const fleetGrid = document.querySelector('.fleet-grid');
+    if (fleetGrid) fleetObserver.observe(fleetGrid);
+
+    // --- Animation #10: Computational Count-Up ---
+    // Counter algorithm: smoothly count from 0 to target value
+    function counter(el, target, duration) {
+      let start = 0;
+      const step = target / (duration / 16);
+      const suffix = el.getAttribute('data-suffix') || '+';
+      const interval = setInterval(function() {
+        start = Math.min(start + step, target);
+        el.textContent = Math.floor(start) + suffix;
+        if (start >= target) clearInterval(interval);
+      }, 16);
+    }
+
+    // Observe stats section for count-up trigger
+    const statsObserver = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            // Trigger count-up for all stat numbers
+            document.querySelectorAll('.stat-number').forEach(function(el) {
+              const target = parseInt(el.getAttribute('data-target'));
+              counter(el, target, 2000); // 2 second duration
+            });
+            statsObserver.disconnect();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    const statsBar = document.querySelector('.stats-bar');
+    if (statsBar) statsObserver.observe(statsBar);
+
+    // --- Animation #11: Performance Progress Metrics ---
+    // Animate bar widths from 0% to target on scroll
+    const progressObserver = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const fills = entry.target.querySelectorAll('.progress-fill');
+            fills.forEach(function(fill) {
+              const targetWidth = fill.getAttribute('data-width');
+              // Delay slightly for visual impact
+              setTimeout(function() {
+                fill.style.width = targetWidth + '%';
+              }, 300);
+            });
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll('.feature-card').forEach(function(card) {
+      progressObserver.observe(card);
+    });
+
+    // --- Animation #12: Testimonial Scale Induction ---
+    // Scale from 0.8 to 1.0 with concurrent opacity fade
+    const testimonialObserver = new IntersectionObserver(
+      function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll('.testimonial-card').forEach(function(card) {
+      testimonialObserver.observe(card);
+    });
+
+    // =============================================
+    // STAGE 5: FUNCTIONAL DOM CONTROLS
+    // =============================================
+
+    // --- Animation #22: Sticky Glass Alpha Navbar ---
+    // Transition from transparent to condensed blurred background after 80px scroll
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      const backToTop = document.getElementById('back-to-top');
+      const scrollY = window.pageYOffset;
+
+      // Navbar transformation at 80px threshold
+      if (scrollY > 80) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      // Animation #27: Back to Top button visibility at 300px
+      if (scrollY > 300) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    // --- Animation #27: Back to Top click handler ---
+    document.getElementById('back-to-top').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- Animation #23: Responsive Mobile Menu Toggle ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // --- Animation #26: Frictionless Navigation ---
+    // Smooth anchor scroll for all nav links
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          const navHeight = document.getElementById('navbar').offsetHeight;
+          const targetPosition = targetEl.offsetTop - navHeight - 20;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // --- Animation #24: Data-Driven Modal System ---
+    // Open modal with bike specs from the bikeData array
+    function openModal(index) {
+      const bike = bikeData[index];
+      const overlay = document.getElementById('modal-overlay');
+      const modalName = document.getElementById('modal-name');
+      const modalType = document.getElementById('modal-type');
+      const modalPrice = document.getElementById('modal-price');
+      const modalSpecs = document.getElementById('modal-specs');
+
+      modalName.textContent = bike.name;
+      modalType.textContent = bike.type;
+      modalPrice.textContent = bike.price;
+
+      // Build specs grid from data object
+      const specEntries = [
+        { label: 'Engine', value: bike.engine },
+        { label: 'Power', value: bike.power },
+        { label: 'Torque', value: bike.torque },
+        { label: 'Top Speed', value: bike.topSpeed },
+        { label: 'Weight', value: bike.weight },
+        { label: 'Fuel Capacity', value: bike.fuel },
+        { label: 'Transmission', value: bike.transmission },
+        { label: 'Category', value: bike.type }
+      ];
+
+      modalSpecs.innerHTML = specEntries.map(function(spec) {
+        return '<div class="modal-spec">' +
+          '<div class="modal-spec-label">' + spec.label + '</div>' +
+          '<div class="modal-spec-value">' + spec.value + '</div>' +
+        '</div>';
+      }).join('');
+
+      // Activate modal with bounceIn-style entrance
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close modal handlers
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-overlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // --- Animation #25: Secure Form Intercept ---
+    // Prevent default, simulate network timeout, show success toast
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submit-btn');
+      const originalText = submitBtn.textContent;
+
+      // Phase 1: Show sending state
+      submitBtn.textContent = 'Sending...';
+      submitBtn.style.opacity = '0.7';
+      submitBtn.disabled = true;
+
+      // Phase 2: Simulate network timeout (1.5s)
+      setTimeout(function() {
+        submitBtn.textContent = originalText;
+        submitBtn.style.opacity = '1';
+        submitBtn.disabled = false;
+
+        // Reset form fields
+        document.getElementById('contact-form').reset();
+
+        // Phase 3: Show success toast notification
+        showToast('Message sent successfully! We\'ll get back to you shortly.');
+      }, 1500);
+    });
+
+    // Toast notification system
+    function showToast(message) {
+      // Remove any existing toast
+      const existingToast = document.querySelector('.toast');
+      if (existingToast) existingToast.remove();
+
+      const toast = document.createElement('div');
+      toast.classList.add('toast');
+      toast.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>' + message;
+      document.body.appendChild(toast);
+
+      // Auto-hide after 4 seconds
+      setTimeout(function() {
+        toast.classList.add('hide');
+        setTimeout(function() {
+          toast.remove();
+        }, 400);
+      }, 4000);
+    }
+
+    // --- Scroll indicator click ---
+    document.getElementById('scroll-indicator').addEventListener('click', function() {
+      const fleetSection = document.getElementById('fleet');
+      if (fleetSection) {
+        fleetSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // =============================================
+    // INITIALIZATION COMPLETE
+    // All animation stages are wired and ready.
+    // The page is now fully interactive.
+    // =============================================
+  </script>
+</body>
+</html>
